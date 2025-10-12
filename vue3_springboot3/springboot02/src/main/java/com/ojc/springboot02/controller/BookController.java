@@ -41,7 +41,7 @@ public class BookController {
     }
 
 
-    @GetMapping("/selectPage")
+    @GetMapping("/selectPage")  //http://localhost:9999/book/selectPage?pageNum=1&pageSize=5
     public Result selectPage(@RequestParam(defaultValue = "1") Integer pageNum,
                              @RequestParam(defaultValue = "5") Integer pageSize,
                              Book book

@@ -12,8 +12,8 @@ public interface BookMapper {
 
     void insert(Book book);
 
-    @Select("select * from book where title = #{title}")
-    Book selectBytitle(String title);
+    @Select("select * from book where name = #{name}")
+    Book selectByName(String name);
 
     void updateById(Book book);
 

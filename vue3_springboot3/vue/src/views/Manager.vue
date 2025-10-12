@@ -47,6 +47,8 @@
             <el-menu-item index="/manager/category" v-if="data.user.role === 'ADMIN'">攻略分类</el-menu-item>
             <el-menu-item index="/manager/introduction">旅游攻略</el-menu-item>
             <el-menu-item index="/manager/apply">请假审核</el-menu-item>
+            <el-menu-item index="/manager/book">图书借阅</el-menu-item>
+            <el-menu-item index="/manager/record">借阅记录</el-menu-item>
           </el-sub-menu>
           <el-sub-menu index="2">
             <template #title>

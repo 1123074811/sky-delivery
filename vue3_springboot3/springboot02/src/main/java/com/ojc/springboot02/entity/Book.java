@@ -4,8 +4,8 @@ public class Book {
     private Integer id;
     private String name;
     private String author;
-    private String press;
-    private String num;
+    private String price;
+    private Integer num;
     private String img;
 
     public Integer getId() {
@@ -32,19 +32,19 @@ public class Book {
         this.author = author;
     }
 
-    public String getPress() {
-        return press;
+    public String getPrice() {
+        return price;
     }
 
-    public void setPress(String press) {
-        this.press = press;
+    public void setPrice(String price) {
+        this.price = price;
     }
 
-    public String getNum() {
+    public Integer getNum() {
         return num;
     }
 
-    public void setNum(String num) {
+    public void setNum(Integer num) {
         this.num = num;
     }
 

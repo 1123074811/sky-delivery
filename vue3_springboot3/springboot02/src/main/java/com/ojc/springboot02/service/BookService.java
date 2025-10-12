@@ -29,7 +29,7 @@ public class BookService {
     }
 
     public void add(Book book) {
-        Book dbBook = bookMapper.selectBytitle(book.getName());//查询用户名
+        Book dbBook = bookMapper.selectByName(book.getName());//查询用户名
         if (dbBook != null){
             throw new CustomerException("该图书已存在");
         }
