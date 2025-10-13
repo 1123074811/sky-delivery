@@ -21,5 +21,5 @@ public interface CategoryMapper {
     void deleteById(Integer id);
 
     @Select("select * from category where id = #{id}")
-    Category selectById(String id);
+    Category selectById(Integer id);
 }

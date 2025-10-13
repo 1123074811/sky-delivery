@@ -42,7 +42,7 @@ public class CategoryService {
     }
 
 
-    public Category selectById(String id) {
+    public Category selectById(Integer id) {
         return categoryMapper.selectById(id);
     }
 }

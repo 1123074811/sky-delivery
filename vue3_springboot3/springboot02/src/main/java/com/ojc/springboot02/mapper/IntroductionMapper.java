@@ -21,5 +21,5 @@ public interface IntroductionMapper {
     void deleteById(Integer id);
 
     @Select("select * from introduction where id = #{id}")
-    Introduction selectById(String id);
+    Introduction selectById(Integer id);
 }

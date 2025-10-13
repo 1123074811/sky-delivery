@@ -49,4 +49,10 @@ public class IntroductionController {
         PageInfo<Introduction> introductionList = introductionService.selectPage(pageNum, pageSize,introduction);
         return Result.success(introductionList);
     }
+
+    @GetMapping("/selectById/{id}")
+    public Result selectById(@PathVariable Integer id) {
+        Introduction introduction = introductionService.selectById(id);
+        return Result.success(introduction);
+    }
 }

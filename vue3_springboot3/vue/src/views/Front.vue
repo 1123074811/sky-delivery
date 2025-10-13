@@ -10,15 +10,26 @@
       <el-menu-item index="2" @click="router.push('/manager/home')">前往后台</el-menu-item>
     </el-menu>
 
+    <div style="margin-bottom: 20px">
+      <el-carousel height="400px">
+<!--        <el-carousel-item v-for="item in data.carouselData" :key="item">-->
+<!--          <img :src="item" alt="" style="height: 300px; width: 100%">-->
+<!--        </el-carousel-item>-->
+        <el-carousel-item v-for="item in data.introductionData" :key="item">
+          <img @click="navTo('/front/introductionDetail?id=' + item.id)" :src="item.img" alt="" style="cursor: pointer; height: 300px; width: 100%">
+        </el-carousel-item>
+      </el-carousel>
+    </div>
+
     <div style="width: 80%; margin: 20px auto">
       <div style="font-size: 20px; border-left: 5px solid #2fbd67; padding-left: 10px; height: 30px; line-height: 30px">旅游攻略</div>
       <div style="margin-top: 20px; display: flex; grid-gap: 20px" v-for="item in data.introductionData">
         <div style="flex: 1">
-          <img :src="item.img" alt="" style="width: 100%; height: 220px; display: block; border-radius: 5px">
+          <img @click="navTo('/front/introductionDetail?id=' + item.id)" :src="item.img" alt="" style="width: 100%; height: 220px; display: block; border-radius: 5px ; cursor:pointer" >
         </div>
         <div style="flex: 3">
-          <div style="font-size: 20px; font-weight: bold">{{ item.title }}</div>
-          <div style="margin-top: 10px; font-size: 15px; color: #666666; line-height: 25px; height: 125px; text-align: justify" class="line5">{{ item.description }}</div>
+          <div @click="navTo('/front/introductionDetail?id=' + item.id)" style="font-size: 20px; font-weight: bold ; cursor: pointer">{{ item.title }}</div>
+          <div @click="navTo('/front/introductionDetail?id=' + item.id)" style="margin-top: 10px; cursor: pointer ; font-size: 15px; color: #666666; line-height: 25px; height: 125px; text-align: justify" class="line5">{{ item.description }}</div>
           <div style="display: flex; align-items: center; margin-top: 10px; grid-gap: 10px">
             <img :src="item.userAvatar" alt="" style="width: 30px; height: 30px; border-radius: 50%">
             <div style="font-size: 15px">{{ item.userName }}</div>
@@ -52,10 +63,14 @@ import { reactive } from "vue";
 import request from "@/utils/request.js";
 import { ElMessage } from "element-plus";
 import router from "@/router/index.js";
+import lun1 from '@/assets/imgs/lun-1.jpg';
+import lun2 from '@/assets/imgs/lun-2.jpg';
+import lun3 from '@/assets/imgs/lun-3.jpg';
 
 const data = reactive({
-  user: JSON.parse(localStorage.getItem("code_user") || "{}"),
+  user: JSON.parse(localStorage.getItem("user") || "{}"),
   introductionData: [],
+  carouselData: [lun1, lun2, lun3]
 })
 
 const loadIntroduction = () => {
@@ -70,8 +85,12 @@ const loadIntroduction = () => {
 loadIntroduction()
 
 const logout = () => {
-  localStorage.removeItem('code_user')
+  localStorage.removeItem('user')
   location.href = '/login'
+}
+
+const navTo = (url) => {
+  location.href = url
 }
 </script>
 

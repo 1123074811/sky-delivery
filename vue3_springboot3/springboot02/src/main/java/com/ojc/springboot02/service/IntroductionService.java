@@ -1,15 +1,21 @@
 package com.ojc.springboot02.service;
 
 import cn.hutool.core.date.DateUtil;
+import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.http.HtmlUtil;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.ojc.springboot02.entity.Account;
+import com.ojc.springboot02.entity.Category;
 import com.ojc.springboot02.entity.Introduction;
+import com.ojc.springboot02.entity.User;
 import com.ojc.springboot02.exception.CustomerException;
+import com.ojc.springboot02.mapper.CategoryMapper;
 import com.ojc.springboot02.mapper.IntroductionMapper;
+import com.ojc.springboot02.mapper.UserMapper;
 import com.ojc.springboot02.utils.TokenUtils;
 import jakarta.annotation.Resource;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -18,6 +24,10 @@ import java.util.List;
 public class IntroductionService {
     @Resource
     IntroductionMapper introductionMapper;
+    @Resource
+    UserMapper userMapper;
+    @Autowired
+    private CategoryMapper categoryMapper;
 
 
     public List<Introduction> selectAll(Introduction introduction){
@@ -89,7 +99,23 @@ public class IntroductionService {
     }
 
 
-    public Introduction selectById(String id) {
-        return introductionMapper.selectById(id);
+    public Introduction selectById(Integer id) {
+        Introduction dbIntroduction = introductionMapper.selectById(id);
+        //先拿到categoryId
+        Integer categoryId = dbIntroduction.getCategoryId();
+        Integer userId = dbIntroduction.getUserId();
+        //通过categoryId从category表里查出分类数据
+        Category category = categoryMapper.selectById(categoryId);
+        User user = userMapper.selectById(userId.toString());
+        if (ObjectUtil.isNotEmpty(category)){
+            //把分类的title赋给categoryTitle
+            dbIntroduction.setCategoryTitle(category.getTitle());
+        }
+        if (ObjectUtil.isNotEmpty(user)){
+            //把用户的name赋给userName
+            dbIntroduction.setUserName(user.getName());
+            dbIntroduction.setUserAvatar(user.getAvatar());
+        }
+        return dbIntroduction;
     }
 }
