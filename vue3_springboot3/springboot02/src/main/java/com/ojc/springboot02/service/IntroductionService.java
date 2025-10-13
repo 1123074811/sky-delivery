@@ -1,6 +1,7 @@
 package com.ojc.springboot02.service;
 
 import cn.hutool.core.date.DateUtil;
+import cn.hutool.http.HtmlUtil;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.ojc.springboot02.entity.Account;
@@ -20,7 +21,39 @@ public class IntroductionService {
 
 
     public List<Introduction> selectAll(Introduction introduction){
-        return introductionMapper.selectAll(introduction);
+        List<Introduction> introductions = introductionMapper.selectAll(introduction);
+        for (Introduction dbIntroduction : introductions) {
+            // 检查content是否为null，然后截取部分内容作为description
+            if (dbIntroduction.getContent() != null) {
+                // 先清理HTML标签
+                String cleanContent = HtmlUtil.cleanHtmlTag(dbIntroduction.getContent());
+                // 按行数截取，支持多种换行符格式
+                String[] lines = cleanContent.split("\r?\n"); // 匹配\r\n或\n
+                // 确保description字段不为null
+                if (lines.length == 0) {
+                    dbIntroduction.setDescription("暂无内容");
+                } else {
+                    // 保留前5行
+                    StringBuilder sb = new StringBuilder();
+                    int lineCount = Math.min(lines.length, 5);
+                    for (int i = 0; i < lineCount; i++) {
+                        sb.append(lines[i]);
+                        if (i < lineCount - 1) {
+                            sb.append("\n");
+                        }
+                    }
+                    // 如果超过5行，添加省略号
+                    if (lines.length > 5) {
+                        sb.append("...");
+                    }
+                    dbIntroduction.setDescription(sb.toString());
+                }
+            } else {
+                // 如果content为null，设置默认description
+                dbIntroduction.setDescription("暂无内容");
+            }
+        }
+        return introductions;
     }
 
     public PageInfo<Introduction> selectPage(Integer pageNum, Integer pageSize,Introduction introduction) {

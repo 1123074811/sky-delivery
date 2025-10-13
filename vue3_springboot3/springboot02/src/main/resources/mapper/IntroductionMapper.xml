@@ -12,7 +12,7 @@
     </update>
 
     <select id="selectAll" resultType="com.ojc.springboot02.entity.Introduction">
-        select introduction.*,category.title as categoryTitle,user.name as userName from `introduction`
+        select introduction.*,category.title as categoryTitle,user.name as userName,user.avatar as userAvatar from `introduction`
         left join category on introduction.category_id = category.id
         left join user on introduction.user_id = user.id
         <where>

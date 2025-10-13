@@ -12,6 +12,25 @@ public class Introduction {
     //非数据库字段
     private String categoryTitle;
     private String userName;
+    private String userAvatar;
+    private String description;
+
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getUserAvatar() {
+        return userAvatar;
+    }
+
+    public void setUserAvatar(String userAvatar) {
+        this.userAvatar = userAvatar;
+    }
 
     public String getUserName() {
         return userName;
