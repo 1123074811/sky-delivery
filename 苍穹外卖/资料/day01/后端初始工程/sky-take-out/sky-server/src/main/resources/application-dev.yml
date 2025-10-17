@@ -6,3 +6,8 @@ sky:
     database: sky_take_out
     username: root
     password: ojc132598.
+  alioss:
+    endpoint: oss-cn-beijing.aliyuncs.com
+    access-key-id: LTAI5tB5z1yCDgFb2EFBvpjU
+    access-key-secret: Kh8U2b2A7suPQKxVdJFApWrOjfD9G5
+    bucket-name: ojc-bucket
