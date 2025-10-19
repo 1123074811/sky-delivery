@@ -11,3 +11,9 @@ sky:
     access-key-id: LTAI5tB5z1yCDgFb2EFBvpjU
     access-key-secret: Kh8U2b2A7suPQKxVdJFApWrOjfD9G5
     bucket-name: ojc-bucket
+
+  redis:
+    host: localhost
+    password: ojc132598.
+    port: 6379
+    database: 10
