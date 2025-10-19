@@ -17,3 +17,7 @@ sky:
     password: ojc132598.
     port: 6379
     database: 10
+
+  wechat:
+    appid: wxfbb4085f2c6b2992
+    secret: 9e78e811dff1fb1101ea433754f855bc
