@@ -77,4 +77,10 @@
             </if>
         </where>
     </select>
+    <select id="getSetmealIdsByDishId" resultType="java.lang.Long">
+        select setmeal_id from setmeal_dish where dish_id = #{dishId}
+        <foreach item="setmealId" collection="list" separator="," open="(" close=")">
+            #{setmealId}
+        </foreach>
+    </select>
 </mapper>

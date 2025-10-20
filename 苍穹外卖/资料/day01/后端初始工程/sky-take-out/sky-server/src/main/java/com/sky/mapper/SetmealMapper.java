@@ -55,8 +55,6 @@ public interface SetmealMapper {
             "where sd.setmeal_id = #{setmealId}")
     List<DishItemVO> getDishItemBySetmealId(Long setmealId);
 
-    List<Long> getSetmealIdsByDishId(List<Long> ids);
-
     /**
      * 分页查询
      * @param setmealPageQueryDTO
@@ -74,4 +72,11 @@ public interface SetmealMapper {
      */
     @Select("select count(id) from setmeal where category_id = #{id}")
     Integer countByCategoryId(Long id);
+
+    /**
+     * 根据菜品id查询套餐id
+     * @param ids
+     * @return
+     */
+    List<Long> getSetmealIdsByDishId(List<Long> ids);
 }

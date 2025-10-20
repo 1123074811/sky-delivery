@@ -155,6 +155,17 @@ public class SetmealServiceImpl implements SetmealService {
         setmealMapper.update(setmeal);
     }
 
+
+    /**
+     * 根据套餐id查询包含的菜品列表，并且要查询出每个菜品的参数
+     *
+     * @param id
+     * @return
+     */
+    public List<DishItemVO> getDishItemById(Long id) {
+        return setmealMapper.getDishItemBySetmealId(id);
+    }
+
     /**
      * 根据id查询套餐和套餐菜品关系
      *
