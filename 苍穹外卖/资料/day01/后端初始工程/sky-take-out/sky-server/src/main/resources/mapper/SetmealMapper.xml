@@ -78,9 +78,9 @@
         </where>
     </select>
     <select id="getSetmealIdsByDishId" resultType="java.lang.Long">
-        select setmeal_id from setmeal_dish where dish_id = #{dishId}
-        <foreach item="setmealId" collection="list" separator="," open="(" close=")">
-            #{setmealId}
+        select distinct setmeal_id from setmeal_dish where dish_id in
+        <foreach item="id" collection="ids" separator="," open="(" close=")">
+            #{id}
         </foreach>
     </select>
 </mapper>
