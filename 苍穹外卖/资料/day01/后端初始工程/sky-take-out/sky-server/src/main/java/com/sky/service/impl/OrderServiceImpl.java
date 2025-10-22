@@ -112,20 +112,33 @@ public class OrderServiceImpl implements OrderService {
         Long userId = BaseContext.getCurrentId();
         User user = userMapper.getById(userId);
 
-        //调用微信支付接口，生成预支付交易单
-        JSONObject jsonObject = weChatPayUtil.pay(
-                ordersPaymentDTO.getOrderNumber(), //商户订单号
-                new BigDecimal(0.01), //支付金额，单位 元
-                "苍穹外卖订单", //商品描述
-                user.getOpenid() //微信用户的openid
-        );
+        /**
+         //调用微信支付接口，生成预支付交易单
+         JSONObject jsonObject = weChatPayUtil.pay(
+         ordersPaymentDTO.getOrderNumber(), //商户订单号
+         new BigDecimal(0.01), //支付金额，单位 元
+         "苍穹外卖订单", //商品描述
+         user.getOpenid() //微信用户的openid
+         );
+         if (jsonObject.getString("code") != null && jsonObject.getString("code").equals("ORDERPAID")) {
+         throw new OrderBusinessException("该订单已支付");
+         }*/
 
-        if (jsonObject.getString("code") != null && jsonObject.getString("code").equals("ORDERPAID")) {
-            throw new OrderBusinessException("该订单已支付");
-        }
+        //跳过微信支付weChatPayUtil.pay步骤，不关注返回值， 直接将上面的判断该订单已支付的条件存进空的JsonObject对象中
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("code", "ORDERPAID");
 
         OrderPaymentVO vo = jsonObject.toJavaObject(OrderPaymentVO.class);
         vo.setPackageStr(jsonObject.getString("package"));
+
+        //支付成功后，根据订单号码orderNumber更新数据库订单状态——支付状态（已支付）、订单状态（待接单）、支付时间（赋值）
+        Orders orders = Orders.builder()
+                .number(ordersPaymentDTO.getOrderNumber())
+                .payStatus(Orders.PAID)
+                .status(Orders.TO_BE_CONFIRMED)
+                .checkoutTime(LocalDateTime.now())
+                .build();
+        orderMapper.updateByOrderNumber(orders);
 
         return vo;
     }
