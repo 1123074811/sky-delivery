@@ -57,3 +57,8 @@ sky:
     appid: ${sky.wechat.app-id}
     secret: ${sky.wechat.app-secret}
 
+  shop:
+    address: 北京市海淀区上地十街10号
+    baidu:
+      ak: Gz12irRXWMqacOBXA7EhmzuogukLHoXb
+
