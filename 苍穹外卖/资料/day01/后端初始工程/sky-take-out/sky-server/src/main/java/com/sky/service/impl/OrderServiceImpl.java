@@ -22,6 +22,7 @@ import com.sky.vo.OrderPaymentVO;
 import com.sky.vo.OrderStatisticsVO;
 import com.sky.vo.OrderSubmitVO;
 import com.sky.vo.OrderVO;
+import com.sky.websocket.WebSocketServer;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,6 +32,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.net.Socket;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -55,9 +57,10 @@ public class OrderServiceImpl implements OrderService {
     private WeChatPayUtil weChatPayUtil;
     @Autowired
     private UserMapper userMapper;
+    @Autowired
+    private WebSocketServer webSocketServer;
     @Value("${sky.shop.address}")
     private String shopAddress;
-
     @Value("${sky.shop.baidu.ak}")
     private String ak;
 
@@ -152,14 +155,8 @@ public class OrderServiceImpl implements OrderService {
         OrderPaymentVO vo = jsonObject.toJavaObject(OrderPaymentVO.class);
         vo.setPackageStr(jsonObject.getString("package"));
 
-        //支付成功后，根据订单号码orderNumber更新数据库订单状态——支付状态（已支付）、订单状态（待接单）、支付时间（赋值）
-        Orders orders = Orders.builder()
-                .number(ordersPaymentDTO.getOrderNumber())
-                .payStatus(Orders.PAID)
-                .status(Orders.TO_BE_CONFIRMED)
-                .checkoutTime(LocalDateTime.now())
-                .build();
-        orderMapper.updateByOrderNumber(orders);
+        //调用paySuccess方法
+        paySuccess(ordersPaymentDTO.getOrderNumber());
 
         return vo;
     }
@@ -183,6 +180,15 @@ public class OrderServiceImpl implements OrderService {
                 .build();
 
         orderMapper.update(orders);
+
+        //通过websocket向客户端推送消息 type orderId content
+        Map map = new HashMap();
+        map.put("type", 1);  //1表示来单提醒 2表示客户催单
+        map.put("orderId", ordersDB.getId());
+        map.put("content", "订单号" + outTradeNo);
+
+        String json = JSON.toJSONString(map);
+        webSocketServer.sendToAllClient(json);
     }
 
     /**
